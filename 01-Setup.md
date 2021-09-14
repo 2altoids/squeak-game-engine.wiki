@@ -1,3 +1,5 @@
+Previous:  [[00 Intro]]
+
 The first chapter in creating this thing from scratch is the boring matter of setting up the repository and getting ready to use it.  Estimated completion time:  35 minutes.
 
 # GitHub
@@ -26,3 +28,5 @@ git push origin --delete main
 Courtesy to Haaroon for supplying [this snippet](https://gist.github.com/Haaroon/a81956fc1d40f3f9df5a4203f05f3494).
 
 As far as a branch workflow goes for a project like this, I prefer a `master` branch for important milestones where I can tag things with version numbers, a permanent `dev` branch where new features are merged into and where work is occasionally merged into `master`, and short-lived feature branches that are merged into `dev`.  This in my view is lightweight enough for a personal project but still makes it easier to avoid confusion after rolling back potential code screw-ups.
+
+Next:  [[02 Zero-Feature Release]]
