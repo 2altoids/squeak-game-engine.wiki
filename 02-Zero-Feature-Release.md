@@ -18,4 +18,33 @@ Once the files are generated download and extract the ZIP archive.
 ## GLFW
 GLFW's source can be downloaded from the [GLFW website](https://www.glfw.org/). Once downloaded extract the ZIP archive.
 
+## Add Libraries to the Project
+Rename the extracted GLFW folder to `glfw`, then move the extracted library folders to a new folder `lib` within the root directory of the repo. When finished, the project directory should look something like this:
+```
+squeak-game-engine/
+├─ lib/
+│  ├─ glfw/
+│  │  ├─ tests/, src/, include/, examples/, etc.
+│  ├─ glad/
+│  │  ├─ src/
+│  │  ├─ include/
+├─ README.md
+├─ .gitignore
+├─ .git/
+```
+
+# Build automation
+Build automation is useful for more complicated projects, particularly with lots of source files and libraries, as it makes it easy to turn a bunch of source code into useful finished binaries. It can also accomplish other per-build tasks like running tests (though this project does not have any).  Build automation tools like CMake are cross-platform and are not necessarily tied to any IDE, making the project source easier to collaborate on and distribute. Build automation scripts are also easily tracked by Git. The only real downsides I can see is that build automation tools are often clunky, and IDEs often need plugins to open projects made with them.
+
+## To CMake or not to CMake
+While it is probably fine to create a one-man project with nothing organizing it but the IDE's project file, the aforementioned advantages of build automation seem to be enough for me.  For anyone reading these development logs who doesn't want to use CMake there are other options.  TheCherno's [Game Engine YouTube series](https://www.youtube.com/playlist?list=PLlrATfBNZ98dC-V-N3m0Go4deliWHPFwT) uses a combination of a VisualStudio solution and [Premake](https://premake.github.io/).
+
+This project involves creating a dynamically-linked library and an executable which uses this library. If whatever setup not described on this page can do this, then this page may be disregarded.
+
+## CMake
+[CMake](https://www.incredibuild.com/integrations/cmake) is a "meta build system" that takes instructions written in a file called "CMakeLists.txt" and uses them to generate a build system, such as a makefile, a VisualStudio solution, or something else.  That build system can then be run to compile and link the code and produce the desired binaries.
+
+In this project I will use CMake to generate and run makefiles.
+
+In case extra reference on how to use CMake is needed, vector-of-bool's ["How to CMake Good"](https://www.youtube.com/watch?v=_yFPO1ofyF0&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s) video series is quite helpful.
 
