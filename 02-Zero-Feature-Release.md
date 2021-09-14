@@ -166,6 +166,10 @@ _deps
 ```
 ([source](https://github.com/github/gitignore/blob/master/CMake.gitignore))
 
+Additionally, add the following line so the `build` directory is also ignored:
+```
+build*
+```
 ## The moment of truth
 To test the ZFR, run the following commands starting in the project root directory:
 ```
