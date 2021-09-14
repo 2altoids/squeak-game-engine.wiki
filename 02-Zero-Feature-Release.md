@@ -1,4 +1,6 @@
-Estimated completion time: 1 hour.
+Previous:  [[01 Setup]]
+
+Estimated completion time: 1-2 hours.
 
 After the [[01 Setup]] stage comes the "zero-feature release", a skeleton of the project used to test the build system.  There are a few things needed for the ZFR:
 * Libraries
@@ -172,7 +174,7 @@ Additionally, add the following line so the `build` directory is also ignored:
 ```
 build*
 ```
-## The moment of truth
+## The Moment of Truth
 To test the ZFR, run the following commands starting in the project root directory:
 ```
 mkdir build
@@ -182,3 +184,5 @@ make
 ./squeak-game-engine
 ```
 If nothing breaks, then you should see a window with a white triangle rendered on a maroon background.
+
+Next: [[03 Build Targets]]
