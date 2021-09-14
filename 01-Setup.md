@@ -1,6 +1,8 @@
 Previous:  [[00 Intro]]
 
-The first chapter in creating this thing from scratch is the boring matter of setting up the repository and getting ready to use it.  Estimated completion time:  35 minutes.
+Estimated completion time:  35 minutes.
+
+The first chapter in creating this thing from scratch is the boring matter of setting up the repository and getting ready to use it.  
 
 # GitHub
 ## Repository creation
