@@ -1,5 +1,12 @@
 Welcome to the squeak-game-engine wiki!
 
+# Development logs
+* [[00 Intro]]
+* [[01 Setup]]
+* [[02 Zero-Feature Release]]
+
+# Material to cover list
+
 * Problem definition
 * Requirements (functional specification)
 * Architectural design (architectural specification)
