@@ -1,3 +1,5 @@
+Estimated completion time: 1 hour.
+
 After the [[01 Setup]] stage comes the "zero-feature release", a skeleton of the project used to test the build system.  There are a few things needed for the ZFR:
 * Libraries
 * Build automation
@@ -129,7 +131,7 @@ target_link_libraries(${PROJECT_NAME} glfw -static-libstdc++ -static-libgcc ${GL
 * Unlike glad, which is compiled into the binary, GLFW is a separately-compiled library which must be linked to before it can be used.  `target_link_libraries()` statically links GLFW to the project, embedding it right into the executable file.
 
 # Source code
-The only C++ file needed for testing the ZFR is `main.cpp` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/src/main.cpp)).  It belongs in the `src` directory in the project root folder.
+The only C++ file needed for testing the ZFR is `main.cpp` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/src/main.cpp)).  It belongs in the `src` directory in the project root folder.  The line `#include <GLFW/glfw3.h>` should be changed to `#include <GLFW/glfw3.h>` to correspond to the directory name in `lib/glfw/include`.
 
 The ZFR also requires two shader files, `vert.glsl` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/res/shaders/vert.glsl)) and `frag.glsl` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/res/shaders/frag.glsl)).  These belong in the `res` (resource) directory in the project root folder.
 
@@ -179,4 +181,4 @@ cmake ..
 make
 ./squeak-game-engine
 ```
-If nothing breaks, then you should see a window with a white triangle rendered on a blue background.
+If nothing breaks, then you should see a window with a white triangle rendered on a maroon background.
