@@ -36,13 +36,13 @@ Rename the extracted GLFW folder to `glfw`, then move the extracted library fold
 squeak-game-engine/
 ├─ lib/
 │  ├─ glfw/
-│  │  ├─ tests/, src/, include/, examples/, etc.
+│  │  └─ tests/, src/, include/, examples/, etc.
 │  ├─ glad/
 │  │  ├─ src/
-│  │  ├─ include/
+│  │  └─ include/
 ├─ README.md
 ├─ .gitignore
-├─ .git/
+└─ .git/
 ```
 
 # Build automation
@@ -59,11 +59,11 @@ Build automation frees the programmer from the drudgery of creating finished bin
 I use CMake, but it's not the only option. TheCherno's [Game Engine YouTube series](https://www.youtube.com/playlist?list=PLlrATfBNZ98dC-V-N3m0Go4deliWHPFwT) uses a combination of a VisualStudio solution and [Premake](https://premake.github.io/).
 
 ## CMake
-[CMake](https://www.incredibuild.com/integrations/cmake) is a "meta build system" for C++. CMake runs scripts called "CMakeLists.txt" to generate a build system (makefile, VisualStudio solution, etc.).  That build system can then be run to build the project.
+[CMake](https://cmake.org/) is a "meta build system" for C++. CMake runs scripts called "CMakeLists.txt" to generate a build system (makefile, VisualStudio solution, etc.).  That build system can then be run to build the project.
 
 In this project I will use CMake to generate makefiles.
 
-For a tutorial on CMake, see vector-of-bool's ["How to CMake Good"](https://www.youtube.com/watch?v=_yFPO1ofyF0&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s) video series.
+For a tutorial on CMake, see vector-of-bool's ["How to CMake Good"](https://www.youtube.com/watch?v=_yFPO1ofyF0&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s) video series.  Especially important is how to use CMake with VSCode ([video](https://www.youtube.com/watch?v=wP4cwAtU-g8&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s&index=7)).
 
 ## CMakeLists.txt
 Here is the `CMakeLists.txt` for the project root directory.  Note:  some functions used are deprecated, but it's good enough for now.  For info on each function see the [CMake documentation](https://cmake.org/documentation/). Here's a line-by-line breakdown:
@@ -116,7 +116,6 @@ include_directories(${GLAD_DIR}/include)
 # GLFW was included first
 add_definitions(-DGLFW_INCLUDE_NONE)
 ```
-
 * Here we deal with the libraries. Following the [GLFW Build Guide](https://www.glfw.org/docs/3.3/build_guide.html), the first three set() lines turn off building all the unneeded bits of GLFW.
 * `GLFW_DIR` is set to the glfw source directory, and then `add_subdirectory()` creates a folder `glfw` inside the build folder where glfw will be built. `include_directories()` adds GLFW header file directory to the include paths.  This will later be changed to `target_include_directories()` when we have multiple build targets that will include different things.
 * Glad does not need to be built separately as it is composed of one C source file and two header files. `GLAD_DIR` is defined for later use and the headers are added to the include paths with `include_directories()`.  The `add_definitions()` defines the macro `GLFW_INCLUDE_NONE` which keeps GLFW from conflicting with glad, as described in the [GLFW getting started guide](https://www.glfw.org/docs/3.3/quick.html#quick_steps)
@@ -126,6 +125,54 @@ add_executable(${PROJECT_NAME} ${HEADER_FILES} ${SOURCE_FILES} ${GLAD_DIR}/src/g
 # Link to libraries
 target_link_libraries(${PROJECT_NAME} glfw -static-libstdc++ -static-libgcc ${GLFW_LIBRARIES})
 ```
-
 * `add_executable()` creates an executable file called `squeak-game-engine` (as `PROJECT_NAME` was set way back in the `project()` function) by compiling from the headers, the engine's source files, and `glad.c`, the only C file from glad.
 * Unlike glad, which is compiled into the binary, GLFW is a separately-compiled library which must be linked to before it can be used.  `target_link_libraries()` statically links GLFW to the project, embedding it right into the executable file.
+
+# Source code
+The only C++ file needed for testing the ZFR is `main.cpp` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/src/main.cpp)).  It belongs in the `src` directory in the project root folder.
+
+The ZFR also requires two shader files, `vert.glsl` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/res/shaders/vert.glsl)) and `frag.glsl` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/res/shaders/frag.glsl)).  These belong in the `res` (resource) directory in the project root folder.
+
+The repo should now look like this:
+```
+squeak-game-engine/
+├─ .git/
+├─ lib/
+├─ res/
+│  ├─ frag.glsl
+│  └─ vert.glsl
+├─ src/
+│  └─ main.cpp
+├─ .gitignore
+├─ CMakeLists.txt
+└─ README.md
+```
+
+# Building
+## .gitignore for CMake
+The following should be appended to `.gitignore` so no CMake-generated files get tracked by Git:
+```
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles
+CMakeScripts
+Testing
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+```
+([source](https://github.com/github/gitignore/blob/master/CMake.gitignore))
+
+## The moment of truth
+To test the ZFR, run the following commands starting in the project root directory:
+```
+mkdir build
+cd build
+cmake ..
+make
+./squeak-game-engine
+```
+If nothing breaks, then you should see a window with a white triangle rendered on a blue background.
