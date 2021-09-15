@@ -23,11 +23,6 @@ Here is the `CMakeLists.txt` in `sge-lib`:
 
 ```cmake
 
-)
-# Add directory say-hello/src/ to the include path of the say-hello target (the library this file is responsible for building)
-# PUBLIC means any other target using this library needs to have the library's include path added to it.
-# CMAKE_CURRENT_SOURCE_DIR refers to the folder containing the currently-being-processed CMakeLists (say-hello, in this example)
-target_include_directories(say-hello PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 ```
 
 # test-app
