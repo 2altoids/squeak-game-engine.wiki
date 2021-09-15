@@ -36,4 +36,4 @@ For branch workflow, I prefer this setup:
 
 This in my view is lightweight enough for a personal project but still retains the benefits of using branches.
 
-Next:  [[02 Zero-Feature Release]]
+Next:  [[02 CMake Project]]
