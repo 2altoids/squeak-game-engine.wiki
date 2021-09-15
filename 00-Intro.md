@@ -21,3 +21,4 @@
 ## Tools
 ### CMake
 * [How to CMake Good](https://www.youtube.com/watch?v=_yFPO1ofyF0&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s) by vector-of-bool - Includes guide on how to use CMake projects in VSCode ([part 0e](https://www.youtube.com/watch?v=wP4cwAtU-g8&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s&index=7)).
+* [CMake Reference Documentation](https://cmake.org/cmake/help/v3.21/) - Use the search box to find function documentation.
