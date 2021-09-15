@@ -21,7 +21,6 @@ To download glad, use [this website](https://glad.dav1d.de/) with the following 
 * Profile:  `Core`
 * GL API:  `4.0`
 * "Generate loader" box checked.
-* No extensions.
 
 The GL API specifies the OpenGL version used.  Newer versions have new features but won't work on older machines. [This Reddit thread](https://www.reddit.com/r/emulation/comments/bk8gk4/melongl_matters_what_opengl_version_do_you_have/) suggests 4.0+ is a safe bet for all machines except Intel i3 laptops.  APIs lower than 3.3 may break modern OpenGL code.  Most computers bought in the past few years will be 4.0+.
 
@@ -133,9 +132,11 @@ target_link_libraries(${PROJECT_NAME} glfw -static-libstdc++ -static-libgcc ${GL
 * Unlike glad, which is compiled into the binary, GLFW is a separately-compiled library which must be linked to before it can be used.  `target_link_libraries()` statically links GLFW to the project, embedding it right into the executable file.
 
 # Source code
-The only C++ file needed for testing the ZFR is `main.cpp` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/src/main.cpp)).  It belongs in the `src` directory in the project root folder.  The line `#include <GLFW/glfw3.h>` should be changed to `#include <GLFW/glfw3.h>` to correspond to the directory name in `lib/glfw/include`.
+The only C++ file needed for testing the ZFR is `main.cpp` ([link](https://gist.github.com/2altoids/8c4f5e586f439fb25eddb578fca5ccd5)).  It belongs in the `src` directory in the project root folder.
 
-The ZFR also requires two shader files, `vert.glsl` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/res/shaders/vert.glsl)) and `frag.glsl` ([link](https://github.com/2altoids/squeak-game-engine/blob/6b3a271838befb6b207b605257e263379d4bdd87/res/shaders/frag.glsl)).  These belong in the `res` (resource) directory in the project root folder.
+The ZFR also requires two shader files, `vert.glsl` ([link](https://gist.github.com/2altoids/3b424912814e30cf8d52bad516861784)) and `frag.glsl` ([link](https://gist.github.com/2altoids/7bd9658791570e135b6765b04c94623f)).  These belong in the directory `res/shaders`.
+
+The above files are slightly modified versions of the source code from the [shaders tutorial](https://learnopengl.com/Getting-started/Shaders) at [learnopengl.com](https://learnopengl.com).
 
 The repo should now look like this:
 ```
@@ -143,8 +144,9 @@ squeak-game-engine/
 ├─ .git/
 ├─ lib/
 ├─ res/
-│  ├─ frag.glsl
-│  └─ vert.glsl
+│  ├─ shaders/
+│     ├─ frag.glsl
+│     └─ vert.glsl
 ├─ src/
 │  └─ main.cpp
 ├─ .gitignore
