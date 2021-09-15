@@ -185,6 +185,6 @@ cmake ..
 make
 ./squeak-game-engine
 ```
-If nothing breaks, then you should see a window with a white triangle rendered on a maroon background.
+If nothing breaks, then you should see a window with a multicolored rendered on a maroon background.
 
 Next: [[03 Build Targets]]
