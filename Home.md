@@ -1,7 +1,7 @@
 Welcome to the squeak-game-engine wiki!
 
 # Development logs
-* [[00 Intro]]
+* [[00 Resources]]
 * [[01 Setup]]
 * [[02 CMake Project]]
 
