@@ -1,4 +1,4 @@
-Previous:  [[00 Reference]]
+Previous:  [[00 Resources]]
 
 Estimated completion time:  35 minutes.
 
