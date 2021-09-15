@@ -99,7 +99,7 @@ file(GLOB_RECURSE HEADER_FILES
 file(GLOB SHADERS ${PROJECT_SOURCE_DIR}/res/shaders/*.glsl)
 file(COPY ${SHADERS} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/res/shaders)
 ```
-* `file()` executes filesystem operations (renaming, moving, deletion, etc).  Here, it recursively adds all source and header files from the `src` directory to two lists aptly named `SOURCE_FILES` and `HEADER_FILES`.  Getting multiple files in one line like this is called "globbing".  Globbing is usually discouraged (see this [Stack Overflow answer](https://stackoverflow.com/a/1060061)), but it also means I don't have to hardcode a list of files in `CMakeLists.txt`.  The disadvantage is CMake doesn't automatically add new files to the glob; whenever a file is added, moved, or deleted, CMake needs to be re-run.
+* `file()` executes filesystem operations (renaming, moving, deletion, etc).  Here, it recursively adds all source and header files from the `src` directory to two lists aptly named `SOURCE_FILES` and `HEADER_FILES`.  Getting multiple files in one line like this is called "globbing".  Globbing is usually discouraged (see this [Stack Overflow answer](https://stackoverflow.com/a/1060061)), but it also means I don't have to hardcode a list of files in `CMakeLists.txt`.  The disadvantage is CMake doesn't automatically add new files to the glob; whenever a file is added, moved, or deleted, CMake needs to be re-run or CMakeLists.txt needs to be touched with `touch`.  I may change it to the proper way later but right now re-running CMake before pushing isn't too hard or inconvenient.
 * `file()` is used again to copy OpenGL shaders (which I write later) into the build directory where the executable can find them.
 
 ```cmake
