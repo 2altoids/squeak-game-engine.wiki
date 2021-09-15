@@ -187,4 +187,6 @@ make
 ```
 If nothing breaks, then you should see a window with a multicolored rendered on a maroon background.
 
+The ZFR is not yet finished, though.  The engine needs to be separated into a dynamically-linked library containing engine functionality and a test executable which uses the library to test that functionality.  This is addressed in the next chapter.
+
 Next: [[03 Build Targets]]
