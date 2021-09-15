@@ -3,9 +3,9 @@ Welcome to the squeak-game-engine wiki!
 # Development logs
 * [[00 Intro]]
 * [[01 Setup]]
-* [[02 Zero-Feature Release]]
+* [[02 CMake Project]]
 
-# Material to cover list
+# Material to-do list
 
 * Problem definition
 * Requirements (functional specification)
@@ -13,9 +13,6 @@ Welcome to the squeak-game-engine wiki!
 * zero-feature release
    - Build system
       * Build targets
-   - Version control
-   - Online repo
-   - Libraries
    - Game loop
 * Rendering engine
    - Window management
