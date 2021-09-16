@@ -67,7 +67,7 @@ add_library(
   ${PROJECT_SOURCE_DIR}/lib/glad/src/glad.c
 )
 
-target_link_libraries(sge-lib glfw$ {GLFW_LIBRARIES}) #add glfw to the sge-lib library
+target_link_libraries(sge-lib glfw ${GLFW_LIBRARIES}) #add glfw to the sge-lib library
 
 # Add directory sge-lib/src/ to the include path of the sge-lib target (the library this file is responsible for building).  This allows test-app to include sge-lib's own header files.
 # PUBLIC means any other target using this library needs to have the library's include path added to it.
