@@ -4,6 +4,7 @@ Welcome to the squeak-game-engine wiki!
 * [[00 Resources]]
 * [[01 Setup]]
 * [[02 CMake Project]]
+* [[03 Build Targets]]
 
 # Material to-do list
 
